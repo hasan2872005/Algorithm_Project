@@ -1,4 +1,3 @@
-
 import time
 import math
 import pandas as pd
@@ -8,6 +7,10 @@ import streamlit as st
 import importlib.util
 import os
 import sys
+
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 # =========================================================
 # CASE 1
@@ -20,10 +23,19 @@ from Case_1.page import show_page as show_case1_page
 from Case_4.page import show_page as show_case4_page
 
 # =========================================================
-# CASE 3
+# CASE 3 (Auto-detects folder path)
 # =========================================================
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-CASE3_DIR = os.path.join(ROOT_DIR, "CASE 3", "Case_3")
+CASE3_CANDIDATES = [
+    os.path.join(ROOT_DIR, "CASE 3", "Case_3"),
+    os.path.join(ROOT_DIR, "Case_3"),
+    os.path.join(ROOT_DIR, "CASE 3"),
+    os.path.join(ROOT_DIR, "case_3"),
+]
+
+CASE3_DIR = next(
+    (p for p in CASE3_CANDIDATES if os.path.isfile(os.path.join(p, "page.py"))),
+    CASE3_CANDIDATES[0],
+)
 
 if CASE3_DIR not in sys.path:
     sys.path.insert(0, CASE3_DIR)
